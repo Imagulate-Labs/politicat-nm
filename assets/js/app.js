@@ -981,6 +981,17 @@ function initCountyPage() {
   document.title = display + ' County — PolitíCat NM';
   nameEls.forEach(el => { el.textContent = display + ' County'; });
 
+  /* Point any Mirador entry on this page at THIS county, then re-wire it.
+     initMirador() decides whether it becomes a real link or stays inert. */
+  document.querySelectorAll('[data-mirador-county]').forEach(el => {
+    el.setAttribute('data-mirador', 'county:' + display);
+  });
+  /* The label is a sibling of the link, not a child — query it directly. */
+  document.querySelectorAll('[data-mirador-label]').forEach(el => {
+    el.textContent = display + ' County from above';
+  });
+  if (typeof initMirador === 'function') initMirador();
+
   const pick = document.getElementById('cpCountyPick');
   if (pick && !pick.options.length) {
     pick.innerHTML = NM_COUNTIES.slice().sort().map(c =>
@@ -1016,3 +1027,51 @@ if (initialQuestion && document.getElementById('demoBody')) {
   if (input) input.value = initialQuestion;
   setTimeout(() => askDemo(initialQuestion, { source: 'url' }), 250);
 }
+
+/* ============================================================
+   MIRADOR NM — the 3D map companion
+   ------------------------------------------------------------
+   Mirador is a separate repo and a separate site. PolitíCat's job
+   is to bring people INTO it; it does not render the globe here.
+
+   ONE SWITCH. When Mirador is published, set `live: true` and put
+   the real URL in `url`. Until then every [data-mirador] element
+   renders as "opening soon" and is NOT a clickable dead link —
+   a public site must never promise a page that isn't there.
+   ============================================================ */
+const MIRADOR = {
+  url:  'https://mirador.politicatnm.org/',   // intended home — NOT yet published
+  live: false,
+  /* 'abq'               -> ?to=abq          (a fly-to preset)
+     'county:Bernalillo' -> ?county=Bernalillo (frames that county)
+     Mirador matches county names case- and accent-insensitively. */
+  deep(place) {
+    if (!place) return this.url;
+    if (place.indexOf('county:') === 0) {
+      return this.url + '?county=' + encodeURIComponent(place.slice(7));
+    }
+    return this.url + '?to=' + encodeURIComponent(place);
+  }
+};
+
+function initMirador() {
+  document.querySelectorAll('[data-mirador]').forEach(el => {
+    const place = el.getAttribute('data-mirador') || '';
+    const note  = el.querySelector('[data-mirador-note]');
+    if (MIRADOR.live) {
+      el.setAttribute('href', MIRADOR.deep(place));
+      el.setAttribute('target', '_blank');
+      el.setAttribute('rel', 'noopener');
+      el.removeAttribute('aria-disabled');
+      el.classList.remove('is-pending');
+      if (note) note.textContent = 'Open the map →';
+    } else {
+      /* No href at all: nothing to click, nothing to 404. */
+      el.removeAttribute('href');
+      el.setAttribute('aria-disabled', 'true');
+      el.classList.add('is-pending');
+      if (note) note.textContent = 'Opening soon';
+    }
+  });
+}
+initMirador();

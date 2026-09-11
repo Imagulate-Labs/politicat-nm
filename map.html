@@ -90,6 +90,17 @@
 .mr-key>*,.mr-treasures>*{margin:0}
 .mr-coming .c{display:flex;gap:9px;align-items:flex-start;font-size:clamp(.76rem,.8vw,.9rem);font-weight:600;color:#4a3f2c;padding:4px 0;line-height:1.4}
 .mr-coming .c b{color:var(--teal-deep)}
+/* layer status chips — LIVE only where the layer actually renders today */
+.mr-coming .c .lyr{margin-left:auto;flex:none;font-style:normal;font-size:.58rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:2px 6px;border-radius:3px;white-space:nowrap}
+.lyr--live{background:rgba(29,122,124,.16);color:var(--teal-deep);border:1px solid rgba(29,122,124,.5)}
+.lyr--soon{background:rgba(90,58,27,.08);color:#6b5836;border:1px solid rgba(90,58,27,.28)}
+/* Mirador entry. Renders as a non-link until MIRADOR.live is set in app.js —
+   a public page must never advertise a destination that does not exist. */
+.mr-mirador{display:flex;align-items:center;gap:10px;margin-top:12px;padding:11px 12px;border-radius:10px;background:#101418;color:#fff;text-decoration:none;border:1.5px solid var(--orange);transition:transform .12s}
+.mr-mirador b{font-size:.92rem;letter-spacing:.02em}
+.mr-mirador span{margin-left:auto;font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
+.mr-mirador:not(.is-pending):hover{transform:translateY(-2px)}
+.mr-mirador.is-pending{opacity:.72;cursor:default;border-style:dashed}
 .qj{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
 .qj button{font:inherit;font-size:clamp(.66rem,.7vw,.8rem);font-weight:800;color:var(--teal-deep);background:#fffdf5;border:1.5px solid rgba(58,42,24,.4);border-radius:8px;padding:7px 6px;cursor:pointer;transition:transform .12s,border-color .12s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qj button:hover{transform:translateY(-2px);border-color:var(--orange)}
@@ -122,13 +133,16 @@
   <span class="mr-shield" aria-hidden="true">THE<br>MAP<br>ROOM</span>
 </header>
               <div class="mr-coming">
-                <h4>🔭 Coming to This Map</h4>
-                <div class="c"><span>💧</span><span><b>Water</b> — basins, rights, and the filings that move them</span></div>
-                <div class="c"><span>🖥️</span><span><b>Data centers</b> — where they are, what they draw</span></div>
-                <div class="c"><span>📷</span><span><b>Public cameras</b> — traffic and license-plate readers, mapped</span></div>
-                <div class="c"><span>🛣️</span><span><b>Roads &amp; traffic</b> — projects and closures</span></div>
-                <div class="c"><span>🏨</span><span><b>Lodging &amp; tourism</b> — the traveler's layer</span></div>
+                <h4>🔭 The Deeper Map</h4>
+                <div class="c"><span>📷</span><span><b>Public cameras</b> — 183 NMDOT roadway feeds</span><em class="lyr lyr--live">Live</em></div>
+                <div class="c"><span>🖥️</span><span><b>Data centers</b> — documented sites, with their sources</span><em class="lyr lyr--live">Live</em></div>
+                <div class="c"><span>🗺️</span><span><b>County boundaries</b> — all 33</span><em class="lyr lyr--live">Live</em></div>
+                <div class="c"><span>💧</span><span><b>Water</b> — permitted draw and measured use, never one number</span><em class="lyr lyr--soon">Planned</em></div>
+                <div class="c"><span>🛣️</span><span><b>Roads &amp; traffic</b> — projects and closures</span><em class="lyr lyr--soon">Planned</em></div>
                 <div class="c"><span>🧾</span><span>Each layer ships with its records — never before</span></div>
+                <a class="mr-mirador is-pending" data-mirador="nm" aria-disabled="true">
+                  <b>Mirador NM</b><span data-mirador-note>Opening soon</span>
+                </a>
               </div>
             </aside>
 

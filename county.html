@@ -92,6 +92,13 @@ section,details{scroll-margin-top:24px}
 .cp-acc .body{padding:4px 18px 18px;font-size:.86rem;color:#333;line-height:1.6}
 .cp-right{position:sticky;top:16px;display:flex;flex-direction:column;gap:14px}
 .cp-action-card h4{font-family:'Alfa Slab One',serif;color:var(--teal-deep);font-size:1.02rem;margin-bottom:10px}
+/* Mirador entry. Stays a non-link (no href) until MIRADOR.live is set in
+   app.js — a public page must never advertise a destination that isn't there. */
+.cp-mirador{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:#101418;color:#fff;text-decoration:none;border:1.5px solid var(--orange);transition:transform .12s}
+.cp-mirador b{font-size:.9rem}
+.cp-mirador span{margin-left:auto;font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--orange)}
+.cp-mirador:not(.is-pending):hover{transform:translateY(-2px)}
+.cp-mirador.is-pending{opacity:.72;cursor:default;border-style:dashed}
 .cp-actions{display:flex;flex-direction:column;gap:7px}
 .cp-actions a{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid rgba(20,89,90,.16);border-radius:10px;padding:10px 13px;font-size:.83rem;font-weight:700;color:var(--teal);text-decoration:none}
 .cp-actions a:hover{border-color:var(--orange)}
@@ -249,6 +256,14 @@ section,details{scroll-margin-top:24px}
         <a href="https://www.sos.nm.gov/voting-and-elections/voter-information-portal/absentee-and-early-voting/" target="_blank" rel="noopener noreferrer">Request absentee ballot <b>→</b></a>
         <a href="https://www.sos.nm.gov/voting-and-elections/voter-information-portal-nmvote-org/" target="_blank" rel="noopener noreferrer">View my sample ballot <b>→</b></a>
       </div>
+    </div>
+    <div class="cp-action-card">
+      <h4>🛰️ See it from above</h4>
+      <p style="font-size:.82rem;margin-bottom:9px" data-mirador-label>This county from above</p>
+      <a class="cp-mirador is-pending" data-mirador-county data-mirador aria-disabled="true">
+        <b>Mirador NM</b><span data-mirador-note>Opening soon</span>
+      </a>
+      <small style="display:block;margin-top:8px;font-size:.68rem;color:#4a5a55">Cameras, data centres and county lines — each layer with its sources.</small>
     </div>
     <div class="cp-action-card cp-next">
       <h4>📅 Next election</h4>
