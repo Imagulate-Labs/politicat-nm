@@ -3,33 +3,212 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PolitíCat NM — New Mexico Civic Guide</title>
-<meta name="description" content="PolitíCat NM helps New Mexicans ask civic questions, explore county-level resources, and verify public records in plain language.">
+<title>PolitíCat NM — New Mexico's Civic Front Door</title>
+<meta name="description" content="Ask questions. Find the trail. Find your county, understand what changed, and know what you can do next — New Mexico's civic front door.">
 <link rel="canonical" href="https://politicatnm.org/">
-<meta name="theme-color" content="#0f3d3e">
+<meta name="theme-color" content="#000000">
 <meta property="og:site_name" content="PolitíCat NM">
-<meta property="og:title" content="PolitíCat NM — New Mexico Civic Guide">
-<meta property="og:description" content="Ask questions. Explore New Mexico. Verify the trail. Curiosity > Politics.">
+<meta property="og:title" content="PolitíCat NM — New Mexico's Civic Front Door">
+<meta property="og:description" content="Ask questions. Find the trail. Curiosity > Politics.">
 <meta property="og:image" content="https://politicatnm.org/assets/img/brand/og-card.png">
 <meta property="og:url" content="https://politicatnm.org/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@PolitiCatNM">
-<meta name="twitter:title" content="PolitíCat NM — New Mexico Civic Guide">
-<meta name="twitter:description" content="Ask questions. Explore New Mexico. Verify the trail.">
+<meta name="twitter:title" content="PolitíCat NM — New Mexico's Civic Front Door">
+<meta name="twitter:description" content="Ask questions. Find the trail. Curiosity > Politics.">
 <meta name="twitter:image" content="https://politicatnm.org/assets/img/brand/og-card.png">
-<link rel="icon" type="image/png" href="assets/img/brand/favicon-512.png"><link rel="apple-touch-icon" href="assets/img/brand/apple-touch-180.png">
+<link rel="icon" type="image/png" href="assets/img/brand/favicon-64.png"><link rel="apple-touch-icon" href="assets/img/brand/apple-touch-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=20260821-cglyph1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&display=swap"></noscript>
+<link rel="stylesheet" href="assets/css/styles.css?v=20260826-perf1">
+<script>
+/* DARK-ONLY LAUNCH (decided 2026-08-28). The light-theme CSS and the toggle code are kept
+   intact; only the control is hidden and the saved preference is ignored, because the light
+   palette is complete on this page and nowhere else. To re-enable when every page has a
+   full light skin: set THEME_TOGGLE_ENABLED = true and delete the .theme-pill{display:none}
+   rule below. */
+window.THEME_TOGGLE_ENABLED = false;
+(function(){ if(!window.THEME_TOGGLE_ENABLED) return;
+  try{var t=localStorage.getItem('pc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+})();
+</script>
 <script data-goatcounter="https://metalex.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+/* ===== Dark front door (hp-*) ===== */
+body.hp-body{background:#000}
+/* full-width art, never crop the cats' faces; black fills any gap below, fade blends it */
+.hp-night{position:relative;background:
+  linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 72%,rgba(0,0,0,.75) 100%),
+  url('assets/img/hero-cats-night.jpg') center top/100% auto no-repeat #000;
+  border-bottom:3px solid rgba(58,42,24,.65)}
+/* Desktop hero = art direction: every piece pinned to the artwork itself.
+   Don Gato owns 0–21%, the map takes true page center, Secretary Meow owns 78–100%. */
+.hp-hero{position:relative;min-height:40vw;padding:0}
+.hp-hero>div:first-child{position:absolute;left:21.5%;top:50%;transform:translateY(-50%);width:min(17.5%,360px)}
+.hp-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(12,32,28,.75);border:1.5px solid rgba(62,201,184,.35);border-radius:999px;padding:6px 12px;color:#ffffff;font-weight:800;font-size:.62rem;letter-spacing:1.4px;text-transform:uppercase;white-space:nowrap}
+.hp-chip i{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange);font-style:normal}
+.hp-hero h1{font-family:'Fraunces',serif;font-weight:600;color:#ffffff;font-size:clamp(1.5rem,2.05vw,2.7rem);line-height:1.05;margin:12px 0 4px;letter-spacing:-.01em;text-shadow:0 2px 16px rgba(0,0,0,.75)}
+.hp-kicker{font-family:'Fraunces',serif;font-style:italic;color:var(--orange);font-size:clamp(.95rem,1.15vw,1.45rem);font-weight:500;margin-bottom:10px}
+.hp-sub{color:#e8e8e8;font-size:clamp(.8rem,.88vw,1rem);line-height:1.55;font-weight:500;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.hp-ctas{display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin-top:16px}
+.hp-btn{display:inline-flex;align-items:center;gap:9px;border-radius:11px;padding:11px 18px;font-weight:900;font-size:clamp(.78rem,.86vw,.95rem);text-decoration:none;transition:transform .15s}
+.hp-btn:hover{transform:translateY(-2px)}
+.hp-btn.main{background:var(--orange);color:#fff;box-shadow:0 6px 20px -6px rgba(240,138,36,.55)}
+.hp-btn.ghost{background:rgba(251,246,234,.08);color:#ffffff;border:2px solid rgba(230,215,184,.4)}
+.hp-btn .pl{font-size:.56rem;font-weight:900;letter-spacing:.8px;background:rgba(230,215,184,.18);border:1px dashed rgba(230,215,184,.5);border-radius:5px;padding:2.5px 7px;color:#ffffff}
+/* map preview */
+/* map: dead center of the page */
+.hp-mapwrap{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);width:min(20%,400px);text-align:center}
+.hp-maplabel{color:#3ec9b8;font-weight:900;font-size:.62rem;letter-spacing:2.4px;text-transform:uppercase;display:block;margin-bottom:7px}
+.hp-map{width:100%;height:auto;margin:0 auto;display:block;filter:drop-shadow(0 0 26px rgba(62,201,184,.25))}
+.hp-county{fill:#10231f;stroke:#39a390;stroke-width:2;cursor:pointer;transition:fill .15s}
+.hp-county:hover,.hp-county:focus-visible{fill:#1d4a41;stroke:#3ec9b8;outline:none}
+.hp-county.sel{fill:rgba(62,201,184,.35);stroke:#3ec9b8;stroke-width:2.4}
+.hp-openmap{display:inline-block;margin-top:9px;color:#3ec9b8;font-weight:800;font-size:.82rem;text-decoration:none}
+.hp-openmap:hover{color:#7fe3d6}
+.hp-pop{position:absolute;z-index:30;background:#f7efdd;border:2px solid rgba(58,42,24,.6);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.5);padding:12px 14px;min-width:210px;text-align:left;display:none}
+.hp-tip{position:absolute;z-index:26;background:rgba(8,18,15,.94);border:1.5px solid rgba(62,201,184,.55);color:#ffffff;font-weight:800;font-size:.84rem;border-radius:8px;padding:6px 12px;pointer-events:none;display:none;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.hp-tip small{color:#7fb5a9;font-weight:700;font-size:.68rem;margin-left:7px}
+.hp-pop b{display:block;font-family:'Fraunces',serif;font-weight:600;color:#2c2214;font-size:1.05rem;border-bottom:1.5px dashed rgba(90,58,27,.4);padding-bottom:7px;margin-bottom:7px}
+.hp-pop a{display:flex;gap:8px;align-items:center;color:#14595a;font-weight:800;font-size:.85rem;text-decoration:none;padding:5px 0}
+.hp-pop a:hover{color:var(--orange-deep)}
+/* Secretary Meow's speech bubble — small frosted glass, tail points at her */
+/* bubble: floats in the open sky LEFT of Meow, above her shoulder — never on her face */
+.hp-bubble{position:absolute;right:22.5%;top:17%;width:min(17%,235px);background:rgba(16,16,20,.42);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1.5px solid rgba(255,255,255,.3);border-radius:16px 16px 16px 4px;padding:11px 13px;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.hp-bubble::after{content:"";position:absolute;right:-13px;bottom:12px;border:9px solid transparent;border-left-color:rgba(26,26,32,.8);border-width:9px 0 13px 18px;transform:rotate(-14deg)}
+.hp-bubble .tag2{color:#3ec9b8;font-weight:900;font-size:.56rem;letter-spacing:1.3px}
+.hp-bubble .say{font-family:'Fraunces',serif;font-style:italic;color:#fff;font-size:clamp(.85rem,.95vw,1rem);line-height:1.45;margin:7px 0 10px;font-weight:500}
+.hp-bubble form{display:flex;gap:7px}
+.hp-bubble input{flex:1;min-width:0;background:rgba(0,0,0,.45);border:1.5px solid rgba(255,255,255,.3);border-radius:9px;padding:9px 11px;color:#fff;font:inherit;font-size:.85rem}
+.hp-bubble input::placeholder{color:#b5b5b5}
+.hp-bubble button{background:var(--orange);color:#fff;border:none;border-radius:9px;padding:9px 15px;font:inherit;font-weight:900;cursor:pointer}
+.hp-bubble .hint2{margin:8px 0 0;font-size:.6rem;color:#c9c9c9;font-weight:700}
+[data-theme="light"] .hp-bubble{background:rgba(255,252,244,.55);border-color:rgba(58,42,24,.45)}
+[data-theme="light"] .hp-bubble .say{color:#2c2214}
+[data-theme="light"] .hp-bubble input{background:rgba(255,255,255,.7);border-color:rgba(20,89,90,.4);color:#2c2214}
+[data-theme="light"] .hp-bubble input::placeholder{color:#9a8c6f}
+[data-theme="light"] .hp-bubble .hint2{color:#8a7a5c}
+[data-theme="light"] .hp-bubble::after{border-left-color:rgba(255,252,244,.8)}
+/* pulse bar */
+.hp-pulse{background:rgba(0,0,0,.92);border-top:1.5px solid rgba(62,201,184,.25);padding:16px clamp(16px,2vw,48px) 22px}
+.hp-pulse-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.hp-pulse-head .lab{color:#3ec9b8;font-weight:900;letter-spacing:2px;font-size:.74rem}
+.hp-pulse-head .lab b{color:#ffffff}
+.hp-pulse-head small{color:#9db1a9;font-weight:600;font-size:.8rem}
+.hp-pulse-head .all{margin-left:auto;color:var(--orange);font-weight:900;font-size:.85rem;text-decoration:none}
+.livedot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3ec9b8;box-shadow:0 0 10px #3ec9b8;animation:liveblink 1.6s ease-in-out infinite}
+@keyframes liveblink{0%,100%{opacity:1}50%{opacity:.25}}
+.hp-lane-wrap{flex:1;min-width:200px;overflow:hidden}
+.hp-lane{display:flex;gap:48px;white-space:nowrap;width:max-content;animation:hpTick 55s linear infinite}
+.hp-lane span{color:#cfcfcf;font-size:.8rem;font-weight:700}
+.hp-pulse:hover .hp-lane{animation-play-state:paused}
+@keyframes hpTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.hp-lane{animation:none}.livedot{animation:none}}
+.hp-pulse-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.hp-pc{display:block;position:relative;aspect-ratio:676/342;background-size:cover;background-position:center;border-radius:18px;transition:transform .16s,box-shadow .16s}
+.hp-pc:hover{transform:translateY(-4px);box-shadow:0 14px 34px -10px rgba(0,0,0,.8),0 0 22px rgba(62,201,184,.25)}
+.hp-pc:focus-visible{outline:3px solid #3ec9b8;outline-offset:3px}
+.hp-pi{display:flex;gap:14px;align-items:flex-start;background:#0b0b0b;padding:16px 18px;text-decoration:none;transition:background .15s}
+.hp-pi:hover{background:#161616}
+.hp-pi .ic2{font-size:1.6rem;flex:none;background:rgba(62,201,184,.12);border:1.5px solid rgba(62,201,184,.3);border-radius:12px;width:52px;height:52px;display:flex;align-items:center;justify-content:center}
+.hp-pi b{display:block;color:#ffffff;font-size:.98rem;line-height:1.3}
+.hp-pi b .pr{color:var(--orange);font-size:.66rem;font-weight:900;letter-spacing:.6px;margin-left:6px}
+.hp-pi span{display:block;color:#9db1a9;font-size:.8rem;font-weight:600;margin-top:2px;line-height:1.45}
+.hp-pi small{display:block;color:#5f9a8e;font-size:.7rem;font-weight:800;margin-top:6px}
+/* start-here parchment band */
+/* dark theme: the night valley (above_footer_background_city_lights) — cards float on the lights */
+.hp-start{background:#050505 url('assets/img/hp-start-night.jpg') center/cover no-repeat;padding:clamp(30px,3.4vw,64px) clamp(16px,2vw,48px);border-top:3px solid rgba(58,42,24,.65)}
+.hp-start .tag3{text-align:center;color:#e8483f;font-weight:900;letter-spacing:3px;font-size:.74rem;display:block;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+/* jeweled art cards (frames baked into the art crops) */
+.hp-cards--art{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:18px}
+.hp-card2{position:relative;display:block;aspect-ratio:630/267;background-size:cover;background-position:center;border-radius:22px;transition:transform .18s,box-shadow .18s}
+.hp-card2:hover{transform:translateY(-5px);box-shadow:0 18px 40px -12px rgba(0,0,0,.8),0 0 26px rgba(62,201,184,.3)}
+.hp-card2:focus-visible{outline:3px solid #3ec9b8;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[data-theme="light"] .hp-card2{box-shadow:0 6px 18px -8px rgba(58,42,24,.5)}
+.hp-start h2{text-align:center;font-family:'Fraunces',serif;font-weight:600;color:#ffffff;font-size:clamp(1.7rem,2.8vw,2.8rem);margin:8px 0 26px;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+[data-theme="light"] .hp-start{background:radial-gradient(ellipse at 50% 0%,#f7efdd,#eee0c0 60%,#e2cda2)}
+[data-theme="light"] .hp-start .tag3{color:var(--orange-deep);text-shadow:none}
+[data-theme="light"] .hp-start h2{color:#2c2214;text-shadow:none}
+.hp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.hp-card{position:relative;display:flex;gap:14px;align-items:flex-start;background:radial-gradient(ellipse at 50% 30%,#fdf8ec,#f4e7c9 70%,#e7d2a6);border:2px solid rgba(58,42,24,.55);border-radius:14px;padding:20px;text-decoration:none;box-shadow:0 6px 18px -8px rgba(58,42,24,.45),inset 0 0 26px rgba(90,58,27,.14);transition:transform .18s,border-color .18s}
+.hp-card:hover{transform:translateY(-4px);border-color:var(--orange)}
+.hp-card .ic3{font-size:1.7rem;flex:none;width:52px;height:52px;border-radius:12px;background:rgba(20,89,90,.1);border:1.5px solid rgba(20,89,90,.25);display:flex;align-items:center;justify-content:center}
+.hp-card b{display:block;color:#14403c;font-size:1.05rem}
+.hp-card span{display:block;color:#4a3f2c;font-weight:600;font-size:.82rem;line-height:1.5;margin-top:3px}
+.hp-card .pl2{position:absolute;top:10px;right:10px;font-size:.56rem;font-weight:900;letter-spacing:.7px;color:#6b5b40;background:rgba(251,246,234,.85);border:1.5px dashed rgba(58,42,24,.5);border-radius:5px;padding:3px 8px}
+.hp-card.planned{border-style:dashed;opacity:.92;padding-top:38px}
+/* theme toggle pill */
+.theme-pill{display:none} /* dark-only launch — re-enable with THEME_TOGGLE_ENABLED (see head) */
+.theme-pill.on-duty{display:inline-flex;align-items:center;gap:2px;background:#111214;border:1.5px solid rgba(240,138,36,.45);border-radius:999px;padding:4px;cursor:pointer;margin-left:6px}
+.theme-pill span{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.95rem;opacity:.45;transition:opacity .15s,background .15s}
+.theme-pill span.on{opacity:1;background:rgba(240,138,36,.25);box-shadow:0 0 8px rgba(240,138,36,.4)}
+/* ===== LIGHT THEME (chrome stays glossy black) ===== */
+[data-theme="light"] body.hp-body,[data-theme="light"] .hp-body{background:#f4e9cf}
+[data-theme="light"] .hp-night{background:
+  linear-gradient(180deg,rgba(247,239,221,.9),rgba(247,239,221,.78) 55%,rgba(247,239,221,.94)),
+  url('assets/img/map-header.jpg') center 35%/cover;
+  border-bottom:3px solid rgba(58,42,24,.5)}
+[data-theme="light"] .hp-chip{background:rgba(255,252,244,.85);border-color:rgba(20,89,90,.4);color:#14403c}
+[data-theme="light"] .hp-hero h1{color:#2c2214}
+[data-theme="light"] .hp-kicker{color:var(--orange-deep)}
+[data-theme="light"] .hp-sub{color:#4a3f2c}
+[data-theme="light"] .hp-btn.ghost{background:rgba(255,255,255,.5);color:#2c2214;border-color:rgba(58,42,24,.5)}
+[data-theme="light"] .hp-btn .pl{background:rgba(58,42,24,.08);border-color:rgba(58,42,24,.4);color:#5a4a30}
+[data-theme="light"] .hp-maplabel{color:#0e6b5e}
+[data-theme="light"] .hp-county{fill:#f4ead0;stroke:#177a6c}
+[data-theme="light"] .hp-county:hover,[data-theme="light"] .hp-county:focus-visible{fill:#d9ecdf;stroke:#0e6b5e}
+[data-theme="light"] .hp-county.sel{fill:rgba(20,120,105,.28);stroke:#0e6b5e}
+[data-theme="light"] .hp-map{filter:drop-shadow(0 6px 18px rgba(58,42,24,.35))}
+[data-theme="light"] .hp-openmap{color:#0e6b5e}
+[data-theme="light"] .hp-ask{background:linear-gradient(165deg,#fdf8ec,#f2e5c6);border-color:rgba(58,42,24,.55)}
+[data-theme="light"] .hp-ask .tag2{color:#0e6b5e}
+[data-theme="light"] .hp-ask h3{color:#2c2214}
+[data-theme="light"] .hp-ask p{color:#5a4a30}
+[data-theme="light"] .hp-ask input{background:#fff;border-color:rgba(20,89,90,.35);color:#2c2214}
+[data-theme="light"] .hp-ask input::placeholder{color:#9a8c6f}
+[data-theme="light"] .hp-ask .hint2{color:#8a7a5c}
+[data-theme="light"] .hp-pulse{background:rgba(240,230,205,.94);border-top-color:rgba(20,89,90,.3)}
+[data-theme="light"] .hp-pulse-head .lab{color:#0e6b5e}
+[data-theme="light"] .hp-pulse-head .lab b{color:#2c2214}
+[data-theme="light"] .hp-pulse-head small{color:#5a4a30}
+[data-theme="light"] .hp-pulse-grid{background:rgba(20,89,90,.25);border-color:rgba(20,89,90,.3)}
+[data-theme="light"] .hp-pi{background:#fdf9ee}
+[data-theme="light"] .hp-pi:hover{background:#f4ead2}
+[data-theme="light"] .hp-pi b{color:#2c2214}
+[data-theme="light"] .hp-pi span{color:#5a4a30}
+[data-theme="light"] .hp-pi small{color:#177a6c}
+[data-theme="light"] .hp-pi .ic2{background:rgba(20,89,90,.08);border-color:rgba(20,89,90,.25)}
+/* below the art-directed range: everything returns to normal stacked flow */
+@media(max-width:1250px){
+  .hp-hero{position:static;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,32px);align-items:center;padding:clamp(24px,3vw,44px) clamp(16px,2vw,40px)}
+  .hp-hero>div:first-child,.hp-mapwrap,.hp-bubble{position:static;transform:none;width:auto;inset:auto}
+  .hp-hero>div:first-child{grid-column:1}
+  .hp-mapwrap{grid-column:2}
+  .hp-bubble{grid-column:1/-1;max-width:420px}
+  .hp-bubble::after{display:none}
+  .hp-hero h1{font-size:clamp(2rem,3.6vw,2.9rem)}
+  .hp-ctas{flex-direction:row}
+}
+@media(max-width:820px){
+  .hp-hero{grid-template-columns:1fr}
+  .hp-hero>div:first-child,.hp-mapwrap,.hp-bubble{grid-column:1}
+  .hp-map{width:100%;max-height:70vh}
+  .hp-hero h1{font-size:clamp(2.1rem,9vw,2.9rem)}
+  .hp-bubble{max-width:none}
+  .hp-ctas{flex-direction:column;align-items:stretch}
+  .hp-btn{justify-content:center}
+}
+</style>
 </head>
-<body>
+<body class="hp-body">
 <header class="nav">
   <div class="wrap nav-inner">
     <a href="index.html" class="brand">
-      <img src="assets/img/brand/c-glyph-gold.png" alt="PolitíCat NM logo">
+      <img src="assets/img/brand/c-glyph-jewel-nav.png" alt="PolitíCat NM logo">
       <span class="brand-name">PolitíCat<span class="nm">NM</span></span>
     </a>
     <button class="burger" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
@@ -42,97 +221,134 @@
       <a href="trail.html">The Trail</a>
       <a href="community.html">Community</a>
       <a href="about.html">About</a>
-      <a href="ask.html" class="nav-cta">Ask a Question</a>
+      <button class="theme-pill" id="themePill" type="button" aria-label="Switch between dark and light theme" title="Dark / light theme"><span id="tpDark">🌙</span><span id="tpLight">☀️</span></button>
+      <a href="ask.html" class="nav-cta">Ask Don Gato</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero home-hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow"><span class="dot"></span>New Mexico's Curious Civic Cat</span>
-        <h1 class="hero-title">Ask questions.<br>Find the trail.</h1>
-        <p class="kicker">Curiosity <span class="gt">&gt;</span> Politics</p>
-        <p class="hero-sub">PolitíCat is becoming a civic guide for New Mexico: county-first tools, plain-language explainers, public-record trails, and a source-first Ask experience.</p>
-        <div class="hero-actions" aria-label="Primary actions">
-          <a class="explorer-btn" href="explore.html">Explore New Mexico</a>
-          <a class="ask-link" href="ask.html">Ask Don Gato</a>
+  <div class="hp-night">
+    <section class="hp-hero">
+      <div>
+        <span class="hp-chip"><i></i>New Mexico's Civic Front Door</span>
+        <h1>Ask questions.<br>Find the trail.</h1>
+        <div class="hp-kicker">Curiosity &gt; Politics</div>
+        <p class="hp-sub">Find your county. Understand what changed. Know what you can do next.</p>
+        <div class="hp-ctas">
+          <a class="hp-btn main" href="map.html">Explore all 33 counties →</a>
+          <a class="hp-btn ghost" href="whitepaper.html#roadmap">Set up my civic home <span class="pl">PLANNED</span></a>
         </div>
       </div>
-    </div>
-  </section>
 
-  <div class="mo-ticker" aria-label="Civic Pulse ticker">
-    <span class="brandtag">〰️ CIVIC PULSE</span>
-    <div class="lane-wrap"><div class="lane">
-      <a class="mo-tick" href="pulse.html">🪑 House Districts 37 &amp; 41 vacant <small>nmlegis capture · real</small></a>
-      <a class="mo-tick" href="elections.html">🗳️ General election Nov 3, 2026 <small>SOS calendar · real</small></a>
-      <a class="mo-tick" href="explore.html">📊 County registration series 2021→2026 live <small>SOS reports · real</small></a>
-      <a class="mo-tick" href="ballot.html">🗳️ Practice your ballot — private, on your device <small>preview</small></a>
-      <a class="mo-tick charter" href="about.html">✓ Not a party · not a campaign · not a .gov agency <small>our charter</small></a>
-      <a class="mo-tick" href="pulse.html">🪑 House Districts 37 &amp; 41 vacant <small>nmlegis capture · real</small></a>
-      <a class="mo-tick" href="elections.html">🗳️ General election Nov 3, 2026 <small>SOS calendar · real</small></a>
-      <a class="mo-tick" href="explore.html">📊 County registration series 2021→2026 live <small>SOS reports · real</small></a>
-      <a class="mo-tick" href="ballot.html">🗳️ Practice your ballot — private, on your device <small>preview</small></a>
-      <a class="mo-tick charter" href="about.html">✓ Not a party · not a campaign · not a .gov agency <small>our charter</small></a>
-    </div></div>
-    <a class="viewall" href="pulse.html">View all updates →</a>
+      <div class="hp-mapwrap" id="hpMapWrap">
+        <span class="hp-maplabel">— Explore New Mexico —</span>
+        <svg class="hp-map" viewBox="-8 -8 1016 1160" role="group" aria-label="New Mexico county map preview. Tap a county to see its doors.">
+          <g>
+<path class="hp-county" d="M306.5 355.9L345.2 356.1L378.1 356.1L383.6 356.1L405.3 356.1L463.8 356.7L464 391.5L464 391.7L464 409L479.5 409L479.6 425.6L473.2 425.9L436.4 425.6L435.8 421.2L435.2 421.2L434.2 419.3L432.9 419L390.9 418.5L385.2 425.7L334.9 425.6L327.9 408.3L307.6 358.7L306.5 355.9Z" data-county="bernalillo" data-name="Bernalillo" tabindex="0" role="button" aria-label="Bernalillo County"/>
+<path class="hp-county" d="M221.1 704.1L215.6 703.9L183.7 704.6L179 703.8L173.5 703.8L173.5 759.1L99.2 759.2L83.8 757.8L0.5 757.6L0.4 749.4L0.6 726.4L0.5 726.3L0.5 725.6L0.5 724.9L0.6 724.4L0.5 717.5L0.6 674.4L0.5 651.5L0.5 643.8L0.6 624.5L0.5 599.5L0.7 495.1L0.7 495.1L0.7 483.8L10.8 483.7L11.1 483.6L113.3 483.9L219.1 484L219 547.6L220.5 547.6L220.6 629.8L221.4 634.4L221.1 704.1Z" data-county="catron" data-name="Catron" tabindex="0" role="button" aria-label="Catron County"/>
+<path class="hp-county" d="M694.2 895.2L645 895.1L640.9 895.5L611.1 895.5L611.4 806.9L617.4 806.9L617.3 772.9L668.5 772.6L674.7 771.5L685.2 771.6L685.6 738.2L688.6 738.1L688.7 724L687.4 719.9L687.3 581.9L705 582L705 599.5L809.1 600.4L809.2 582.9L843.9 583L861.2 583.2L861.1 635.6L881.8 635.6L881.6 668.2L916 668L916 685.4L881.2 685.5L881.1 720.2L873.6 720.3L873.6 806.3L865.6 806.3L863.3 806.3L859.1 806.3L695.9 806.7L695.8 895.1L694.2 895.2Z" data-county="chaves" data-name="Chaves" tabindex="0" role="button" aria-label="Chaves County"/>
+<path class="hp-county" d="M0.7 407.7L96 407.9L96.2 339.9L100.1 338.4L217.6 338.8L217.6 330.1L235.1 330.1L235.1 338.8L287.7 338.7L299.4 338.7L306.5 355.9L307.6 358.7L327.9 408.3L305.4 408.1L305.2 483.9L227.7 483.9L224.8 483.7L221.6 484.1L219.1 484L113.3 483.9L11.1 483.6L10.8 483.7L0.7 483.8L0.7 445.5L0.8 442.6L0.7 439.7L0.8 436.8L0.7 434L0.7 407.7Z" data-county="cibola" data-name="Cibola" tabindex="0" role="button" aria-label="Cibola County"/>
+<path class="hp-county" d="M762.9 156.2L691.9 156.3L691.9 147.7L613.3 147.5L614.8 142L615.7 123.1L612.4 110.7L613.4 97.8L609.3 88.8L608.1 78.7L610.4 70.6L609.4 66.4L610.6 61.2L615.2 60.2L626 56.2L631.4 37.3L632.4 11L633.2 1L644 1L649.7 1L664.8 1.5L669.6 1.4L713.9 1.3L714 1.4L728.3 1.4L731.6 1.3L731.7 1.2L749.1 1.3L779 1.3L793.6 1.1L833.7 0.8L833.8 60.5L833.7 62.6L833.5 62.8L833.5 156.3L762.9 156.2Z" data-county="colfax" data-name="Colfax" tabindex="0" role="button" aria-label="Colfax County"/>
+<path class="hp-county" d="M993.3 408.9L993.3 419.8L993.3 429.6L993.3 441.2L993.3 450.2L993.2 465.4L993.2 469L993.2 475.7L993.1 507.1L993.1 507.6L993.1 507.7L993.1 508.5L993.1 518.5L993.1 519.5L993.1 520.2L993.1 520.8L993.1 521.5L993.1 521.9L993.1 522.6L993.1 522.7L993.1 522.9L993.1 523.4L993.1 523.7L993.1 523.7L993.1 537L993.1 537L993.1 539.1L878 539L878.3 478.7L883.5 478.6L883.6 461.2L918.3 461.3L918.4 443.9L935.8 444L935.9 426.6L953.3 426.7L953.5 408.9L993.3 408.9Z" data-county="curry" data-name="Curry" tabindex="0" role="button" aria-label="Curry County"/>
+<path class="hp-county" d="M813.6 443.8L813.7 478.6L843.4 478.6L843.3 547.6L843.9 547.6L843.9 583L809.2 582.9L809.1 600.4L705 599.5L705 582L687.3 581.9L687.5 530.2L687.5 478.7L761.4 478.7L761.4 461.3L778.8 461.2L778.7 443.8L813.6 443.8Z" data-county="de-baca" data-name="De Baca" tabindex="0" role="button" aria-label="De Baca County"/>
+<path class="hp-county" d="M442 998.9L439.1 998.9L436.3 998.9L410.9 999L410.7 999L407.1 999L405.9 999L405.3 999L405.3 999L402.1 999.1L401.9 1000.2L401.2 1001L400 1001.2L399.1 1002L398.6 1003.1L398.8 1003.8L400.1 1004.9L400.7 1005L401.3 1004.6L401.5 1004.6L401.9 1004.9L402 1005.8L401.9 1006.2L401.7 1006.5L401.1 1007L400.9 1007.7L401 1008.3L401.3 1008.6L402.2 1008L402.7 1008L402.4 1009.5L401.2 1010.1L401.4 1011L401.5 1011.8L401.4 1012.2L400.9 1013.2L400.2 1013.8L400.4 1014.4L401.2 1014.1L403.1 1015.2L402.7 1015.6L401.2 1016.4L400.8 1016.7L399.5 1017.2L398.4 1018.2L397.6 1019.4L397.6 1020L397.6 1020.2L398 1020.6L398.8 1020.8L399.5 1021.3L400 1021.9L400.3 1022.4L400 1023.2L399.3 1024.3L399.2 1024.9L399.2 1025.9L400.5 1027L400.8 1027.9L401.5 1028.6L402.7 1029.9L404.1 1029.9L404.2 1030L404.8 1030.3L404.8 1031.2L404.2 1033.6L404.7 1034.1L406.1 1034.2L406.9 1034.6L407.1 1034.7L408.1 1036L408.2 1036.4L408.9 1037.1L409.9 1037.1L410.6 1036.5L411.2 1036.6L411.2 1036.9L412 1037.1L413.8 1037.7L414.1 1038.1L414.2 1038.3L414.7 1038.7L414.7 1038.7L415.7 1039.4L415.8 1039.6L415.8 1039.7L415.9 1039.9L416.2 1040.8L416.2 1040.8L416.3 1040.8L416.6 1040.7L417 1041L417.1 1041.2L417.1 1041.3L417 1041.7L416.9 1042.3L416.9 1042.4L380.2 1042.4L380.2 1042.4L340 1042.4L339.3 1042.4L338.9 1042.4L338.9 1042.4L289.9 1042.4L289.8 987L289.6 982.7L289.7 895.6L289.6 894.8L289.5 878.2L289.5 843.2L357.5 843.4L357.5 834.8L448 788.8L448 807.7L442 807.8L441.9 834.5L442 998.9Z" data-county="dona-ana" data-name="Doña Ana" tabindex="0" role="button" aria-label="Doña Ana County"/>
+<path class="hp-county" d="M838.3 999.2L830.9 999.2L747.1 999.2L747 999.1L729 999.1L728.6 999.1L694.8 999.1L694.9 948.6L694.3 948.6L694.2 895.2L695.8 895.1L695.9 806.7L859.1 806.3L863.3 806.3L865.6 806.3L865.7 894.8L880.8 894.7L880.8 999.1L876.6 999.1L855.6 999.1L838.3 999.2Z" data-county="eddy" data-name="Eddy" tabindex="0" role="button" aria-label="Eddy County"/>
+<path class="hp-county" d="M238.4 878.2L186.3 878.4L186.3 895.8L135.7 895.9L135.6 983.2L137.8 983.2L137.7 1026.3L86.9 1026.4L86.9 983.2L84.7 983.2L84.8 895.9L66.6 895.9L66.8 878.6L32.6 878.6L32.4 843.9L0.5 843.8L0.5 843.8L0.4 785.7L0.4 785.5L0.5 781L0.5 780.8L0.5 771.9L0.5 771.8L0.5 757.6L83.8 757.8L99.2 759.2L173.5 759.1L194.2 758.9L197.1 759.2L196.5 761.4L200.1 762.8L197.4 766.3L198 772.5L200.7 785.8L198.2 788.1L197.3 792L198.7 794.1L197.3 798.8L201.4 804.5L201.8 806.6L206.5 807.8L208.1 809.7L211 809.2L210.7 813.2L212.4 817L210.2 819.9L211.2 828.6L213.6 830.1L215.7 834.2L215.1 838.3L217.1 842.4L219.7 843.7L220.6 846.8L219.5 852.1L220.7 855L218.7 860.9L219 867.1L217.1 873.4L220.4 874.8L238.4 878.2Z" data-county="grant" data-name="Grant" tabindex="0" role="button" aria-label="Grant County"/>
+<path class="hp-county" d="M621.6 391.3L621.5 356.5L669.6 356.5L814.3 356.6L814.3 371.3L814.2 408.9L813.5 408.8L813.6 443.8L778.7 443.8L778.8 461.2L761.4 461.3L761.4 478.7L687.5 478.7L687.5 530.2L617.9 530.2L618 478.2L621.7 478.3L621.7 478.1L621.6 391.3Z" data-county="guadalupe" data-name="Guadalupe" tabindex="0" role="button" aria-label="Guadalupe County"/>
+<path class="hp-county" d="M833.5 156.3L833.5 165L869 165.1L869 182.7L940 182.6L939.9 194.9L938.3 200.1L938.3 251.8L938.4 263.6L937.6 269.3L937.5 320.2L935.8 321.8L895 321.8L895 315.4L880.5 315.3L838.8 239.5L831.5 243.5L774.2 243.5L774 238.2L773 233.4L773 230.6L771.7 227.5L772.9 225.2L775.2 222.9L776.9 219.6L776.9 216.7L778.4 215.2L778.1 213.7L777.1 211.8L777.2 210L778.3 209.3L779.4 206.7L778.3 204.9L777.8 201.6L776.5 197.8L775.2 193.5L772.4 188.6L771.7 184.5L768.9 179.3L767.1 173.9L767.6 171L766.3 166.9L764.4 164L763.2 160.8L763.8 157.4L762.9 156.2L833.5 156.3Z" data-county="harding" data-name="Harding" tabindex="0" role="button" aria-label="Harding County"/>
+<path class="hp-county" d="M139.2 1042.4L139.2 1076.4L139.2 1099.1L139.1 1099.1L139.1 1132.4L56.6 1132.4L43.2 1132.6L32.9 1132.6L31.3 1132.6L0 1132.6L0 1103.1L0.1 1099.2L0.1 1099.2L0.2 1071.8L0.2 1039.8L0.2 1037L0.2 1030.4L0.2 1026.9L0.3 1025L0.3 996.4L0.2 993.5L0.3 982.4L0.3 981.4L0.4 914L0.4 863L0.4 862L0.4 861.3L0.4 860.6L0.5 843.8L32.4 843.9L32.6 878.6L66.8 878.6L66.6 895.9L84.8 895.9L84.7 983.2L86.9 983.2L86.9 1026.4L137.7 1026.3L137.7 1035.1L139.2 1042.4Z" data-county="hidalgo" data-name="Hidalgo" tabindex="0" role="button" aria-label="Hidalgo County"/>
+<path class="hp-county" d="M991 721.7L990.8 733.5L990.8 736.4L990.5 747.3L990.5 748.1L990.4 755.5L989.8 790.9L989.7 791.6L989.7 797.3L989.6 799.4L989.6 806.5L989.6 807.5L989.6 819.3L989.6 823.5L989.6 825.7L989.6 827.8L989.6 827.9L989.6 829.5L989.6 833.6L989.6 833.8L989.6 842.4L989.6 842.6L989.6 843.9L989.6 854L989.6 857.6L989.6 861.1L989.6 862.8L989.6 870L989.6 874.4L989.6 878.9L989.6 879.2L989.6 881.7L989.6 894.8L989.7 970.2L989.7 974.6L989.7 981.8L989.7 999.1L986.1 999.1L985.7 999.1L964.7 999.1L956.1 999.1L956.1 999.1L955.6 999.1L954.3 999.1L946.3 999.1L880.8 999.1L880.8 894.7L865.7 894.8L865.6 806.3L873.6 806.3L873.6 720.3L881.1 720.2L881.2 685.5L916 685.4L991.6 685.3L991 721.7L991 721.7Z" data-county="lea" data-name="Lea" tabindex="0" role="button" aria-label="Lea County"/>
+<path class="hp-county" d="M442.6 703.4L442.5 667.4L459.9 667.4L473.8 668.6L478.1 669.4L495.6 669.4L495.6 634.3L516.8 634.4L516.9 547.6L617.9 547.6L617.9 530.2L687.5 530.2L687.3 581.9L687.4 719.9L688.7 724L688.6 738.1L685.6 738.2L685.2 771.6L674.7 771.5L668.5 772.6L617.3 772.9L616.9 738.4L549.6 738.4L549.4 721.3L447.1 721.3L442.8 721.2L442.6 703.4Z" data-county="lincoln" data-name="Lincoln" tabindex="0" role="button" aria-label="Lincoln County"/>
+<path class="hp-county" d="M463.7 213.7L463.3 232L467 234.1L475.9 234.2L469.8 244.3L463.3 248.7L457.6 241.5L445.3 236.6L438.1 238.3L435.1 236L438.3 234.3L438.2 207.9L440.4 209.3L452.2 209.4L454.7 208.2L454.6 205.2L458 205.3L463.3 206.6L463.7 213.7Z" data-county="los-alamos" data-name="Los Alamos" tabindex="0" role="button" aria-label="Los Alamos County"/>
+<path class="hp-county" d="M137.7 1026.3L137.8 983.2L135.6 983.2L135.7 895.9L186.3 895.8L186.3 878.4L238.4 878.2L289.5 878.2L289.6 894.8L289.7 895.6L289.6 982.7L289.8 987L289.9 1042.4L269.2 1042.4L269.1 1042.4L139.2 1042.4L137.7 1035.1L137.7 1026.3Z" data-county="luna" data-name="Luna" tabindex="0" role="button" aria-label="Luna County"/>
+<path class="hp-county" d="M0.7 364.6L0.7 349.7L0.6 327L0.6 290.5L0.6 290.5L0.6 277L0.6 276.5L0.7 223.9L0.7 222.1L0.7 214.7L0.7 214.7L0.7 199.4L20.5 199.3L182.1 199.5L182.2 199.4L235.4 199.8L288 200.1L288.3 316.1L287.8 316L287.7 338.7L235.1 338.8L235.1 330.1L217.6 330.1L217.6 338.8L100.1 338.4L96.2 339.9L96 407.9L0.7 407.7L0.7 364.6Z" data-county="mckinley" data-name="McKinley" tabindex="0" role="button" aria-label="McKinley County"/>
+<path class="hp-county" d="M551 204.1L552.7 206.1L560.5 208.2L565.1 204L575 205.4L580.8 201.7L582 197.3L585.7 195.9L588.7 192.4L593.1 184.2L600.2 173.6L601.1 168.5L599.9 165.9L604 161.6L604.7 156.7L601.9 152.6L605.6 149.3L613.3 147.5L691.9 147.7L691.9 156.3L762.9 156.2L763.8 157.4L763.2 160.8L764.4 164L766.3 166.9L767.6 171L767.1 173.9L768.9 179.3L771.7 184.5L772.4 188.6L775.2 193.5L776.5 197.8L777.8 201.6L778.3 204.9L779.4 206.7L778.3 209.3L777.2 210L777.1 211.8L778.1 213.7L778.4 215.2L776.9 216.7L776.9 219.6L775.2 222.9L772.9 225.2L771.7 227.5L773 230.6L773 233.4L774 238.2L774.2 243.5L672.1 245.3L666.5 245.9L665.4 249L651.5 238.3L644.8 238L640.5 234.7L633.6 234L630.3 232.2L612.1 225.7L550.6 225.6L550.5 224.8L551 204.1Z" data-county="mora" data-name="Mora" tabindex="0" role="button" aria-label="Mora County"/>
+<path class="hp-county" d="M504.6 998.7L487.8 998.7L483.6 998.7L474.2 998.8L471.1 998.8L470.3 998.8L452.5 998.9L442 998.9L442 998.9L441.9 834.5L442 807.8L448 807.7L448 788.8L447.1 721.3L549.4 721.3L549.6 738.4L616.9 738.4L617.3 772.9L617.4 806.9L611.4 806.9L611.1 895.5L640.9 895.5L645 895.1L694.2 895.2L694.3 948.6L694.9 948.6L694.8 999.1L683.2 999.1L656.9 999.1L656.7 999.1L650.1 999.1L647.9 999.1L647.7 999.1L645.1 999.1L644.8 999.1L644.2 999.1L605.1 999.1L599 999L598.8 999.1L598.7 999.1L548.7 998.9L545.6 998.7L528.4 998.7L523.1 998.8L520.7 998.8L504.6 998.7Z" data-county="otero" data-name="Otero" tabindex="0" role="button" aria-label="Otero County"/>
+<path class="hp-county" d="M993.3 363.1L993.3 363.1L993.3 363.2L993.3 363.3L993.3 364L993.3 367.9L993.3 370.8L993.3 371.2L993.3 372.6L993.2 374.7L993.3 377.7L993.3 408.9L953.5 408.9L953.3 426.7L935.9 426.6L935.8 444L918.4 443.9L918.3 461.3L883.6 461.2L883.5 478.6L878.3 478.7L843.4 478.6L813.7 478.6L813.6 443.8L813.5 408.8L814.2 408.9L814.3 371.3L858.5 346.9L858.5 351.3L895 351.6L895 321.8L935.8 321.8L937.5 320.2L937.6 269.3L938.4 263.6L938.3 251.8L993.5 252L993.5 275.3L993.3 349.7L993.3 351.5L993.3 357.4L993.3 363.1Z" data-county="quay" data-name="Quay" tabindex="0" role="button" aria-label="Quay County"/>
+<path class="hp-county" d="M235.8 156L235.5 130L235.8 121.3L235.3 112.4L235.9 65L236.6 64.9L236.7 39.1L238.9 40.4L239.9 33.3L243.1 33L247 28.6L248.5 30.2L251.4 29.2L252.5 24.9L257.5 24.7L260.1 21.3L264.3 19.2L263.4 9L267.8 6L269.4 0L269.4 0L359.3 0L360.5 1.6L380.2 1.6L392.6 1.4L395 1.4L400.4 1.4L400.4 1.4L402.3 1.4L402.3 1.5L421.5 1.3L425.6 1.3L447.6 1.2L455.8 1.3L463.2 1.2L463.4 1.2L471 1.2L503.2 1L503.5 4.7L506.3 11.9L506.7 15.9L509 22.8L508.5 32.5L506.9 37.6L507.6 46.5L507.3 50.7L507.8 59.8L509.5 68.1L506.9 68.1L507 70.9L508.9 70.4L510.2 80.3L511.6 84.9L512.6 91.4L512.3 96.5L513.9 100.6L514.5 106.9L511.7 116.1L512.3 125L511 129L504.6 133.2L498 134.8L494.7 140.5L528 153.8L548 179.9L582 197.3L580.8 201.7L575 205.4L565.1 204L560.5 208.2L552.7 206.1L551 204.1L551.1 199.4L492.5 199.5L495.4 204.2L495.4 213.7L463.7 213.7L463.3 206.6L463.4 199.6L357.9 200.1L358 156.6L235.8 156Z" data-county="rio-arriba" data-name="Rio Arriba" tabindex="0" role="button" aria-label="Rio Arriba County"/>
+<path class="hp-county" d="M992.5 634.6L992.2 650.2L992.1 651.9L992 659.1L992 665L991.9 667.8L991.8 669.4L991.8 671.1L991.8 673.6L991.6 685.3L916 685.4L916 668L881.6 668.2L881.8 635.6L861.1 635.6L861.2 583.2L843.9 583L843.9 547.6L843.3 547.6L843.4 478.6L878.3 478.7L878 539L993.1 539.1L993.1 541.7L993.1 548.2L993.1 581.9L993.1 583.7L993.1 586.9L993.1 589.5L993.1 590.8L993.1 591.1L993.1 591.2L993.1 592.1L993.1 593L993.1 595.9L993.1 598.8L993.1 604.6L992.9 610.4L992.8 618.2L992.8 619.2L992.6 629.4L992.5 634.6Z" data-county="roosevelt" data-name="Roosevelt" tabindex="0" role="button" aria-label="Roosevelt County"/>
+<path class="hp-county" d="M235.4 199.8L182.2 199.4L182.1 199.5L20.5 199.3L0.7 199.4L0.7 176.5L0.7 163.6L0.8 100L0.8 25.1L0.8 25L0.8 6.3L0.8 6.1L0.8 0.2L15.1 0.3L15.8 0.3L71.1 0.2L71.2 0.2L110.9 0.2L120.6 0.1L120.6 0.1L126 0.1L126 0.1L132.2 0.1L132.4 0.2L173.5 0L259.3 0L269.4 0L267.8 6L263.4 9L264.3 19.2L260.1 21.3L257.5 24.7L252.5 24.9L251.4 29.2L248.5 30.2L247 28.6L243.1 33L239.9 33.3L238.9 40.4L236.7 39.1L236.6 64.9L235.9 65L235.3 112.4L235.8 121.3L235.5 130L235.8 156L235.4 199.8Z" data-county="san-juan" data-name="San Juan" tabindex="0" role="button" aria-label="San Juan County"/>
+<path class="hp-county" d="M550.6 225.6L612.1 225.7L630.3 232.2L633.6 234L640.5 234.7L644.8 238L651.5 238.3L665.4 249L666.5 245.9L672.1 245.3L774.2 243.5L831.5 243.5L838.8 239.5L880.5 315.3L895 315.4L895 321.8L895 351.6L858.5 351.3L858.5 346.9L814.3 371.3L814.3 356.6L669.6 356.5L621.5 356.5L621.6 391.3L551.5 391.4L550.8 273.4L551.3 269.2L550.4 249.8L550.4 237.4L550.2 237.4L550.6 225.6Z" data-county="san-miguel" data-name="San Miguel" tabindex="0" role="button" aria-label="San Miguel County"/>
+<path class="hp-county" d="M378.1 356.1L345.2 356.1L306.5 355.9L299.4 338.7L287.7 338.7L287.8 316L288.3 316.1L288 200.1L235.4 199.8L235.8 156L358 156.6L357.9 200.1L463.4 199.6L463.3 206.6L458 205.3L454.6 205.2L454.7 208.2L452.2 209.4L440.4 209.3L438.2 207.9L438.3 234.3L435.1 236L438.1 238.3L445.3 236.6L457.6 241.5L463.3 248.7L463.2 311.1L463.1 338.8L463.7 352L463.8 356.7L405.3 356.1L383.6 356.1L378.1 356.1Z" data-county="sandoval" data-name="Sandoval" tabindex="0" role="button" aria-label="Sandoval County"/>
+<path class="hp-county" d="M463.2 311.1L463.3 248.7L469.8 244.3L475.9 234.2L467 234.1L463.3 232L463.7 213.7L495.4 213.7L495.4 204.2L492.5 199.5L551.1 199.4L551 204.1L550.5 224.8L550.6 225.6L550.2 237.4L550.4 237.4L550.4 249.8L551.3 269.2L550.8 273.4L551.5 391.4L545.7 391.4L545.6 391.5L472.2 391.7L464 391.7L464 391.5L463.8 356.7L463.7 352L463.1 338.8L463.2 311.1Z" data-county="santa-fe" data-name="Santa Fe" tabindex="0" role="button" aria-label="Santa Fe County"/>
+<path class="hp-county" d="M221.1 704.1L275.2 703.9L425.9 704.3L425.9 703.4L442.6 703.4L442.8 721.2L447.1 721.3L448 788.8L357.5 834.8L357.5 843.4L289.5 843.2L289.5 878.2L238.4 878.2L220.4 874.8L217.1 873.4L219 867.1L218.7 860.9L220.7 855L219.5 852.1L220.6 846.8L219.7 843.7L217.1 842.4L215.1 838.3L215.7 834.2L213.6 830.1L211.2 828.6L210.2 819.9L212.4 817L210.7 813.2L211 809.2L208.1 809.7L206.5 807.8L201.8 806.6L201.4 804.5L197.3 798.8L198.7 794.1L197.3 792L198.2 788.1L200.7 785.8L198 772.5L197.4 766.3L200.1 762.8L196.5 761.4L197.1 759.2L194.2 758.9L173.5 759.1L173.5 703.8L179 703.8L183.7 704.6L215.6 703.9L221.1 704.1Z" data-county="sierra" data-name="Sierra" tabindex="0" role="button" aria-label="Sierra County"/>
+<path class="hp-county" d="M376.5 493L377.3 493.4L420.9 508.2L428.9 512.2L435.4 511.6L435.5 524.6L435.5 524.9L435.6 547.6L516.9 547.6L516.8 634.4L495.6 634.3L495.6 669.4L478.1 669.4L473.8 668.6L459.9 667.4L442.5 667.4L442.6 703.4L425.9 703.4L425.9 704.3L275.2 703.9L221.1 704.1L221.4 634.4L220.6 629.8L220.5 547.6L219 547.6L219.1 484L221.6 484.1L224.8 483.7L227.7 483.9L305.2 483.9L341.3 483.5L358.4 483.7L376.5 493Z" data-county="socorro" data-name="Socorro" tabindex="0" role="button" aria-label="Socorro County"/>
+<path class="hp-county" d="M503.2 1L504.7 1L504.9 1L550.9 0.9L551.2 0.9L559.7 0.9L565.9 0.9L581.4 0.9L584.9 0.9L585.5 0.9L592.7 0.8L595.7 0.8L596.5 0.8L600.3 0.9L628.1 0.9L633.2 1L632.4 11L631.4 37.3L626 56.2L615.2 60.2L610.6 61.2L609.4 66.4L610.4 70.6L608.1 78.7L609.3 88.8L613.4 97.8L612.4 110.7L615.7 123.1L614.8 142L613.3 147.5L605.6 149.3L601.9 152.6L604.7 156.7L604 161.6L599.9 165.9L601.1 168.5L600.2 173.6L593.1 184.2L588.7 192.4L585.7 195.9L582 197.3L548 179.9L528 153.8L494.7 140.5L498 134.8L504.6 133.2L511 129L512.3 125L511.7 116.1L514.5 106.9L513.9 100.6L512.3 96.5L512.6 91.4L511.6 84.9L510.2 80.3L508.9 70.4L507 70.9L506.9 68.1L509.5 68.1L507.8 59.8L507.3 50.7L507.6 46.5L506.9 37.6L508.5 32.5L509 22.8L506.7 15.9L506.3 11.9L503.5 4.7L503.2 1Z" data-county="taos" data-name="Taos" tabindex="0" role="button" aria-label="Taos County"/>
+<path class="hp-county" d="M435.4 511.6L435.3 495.3L426.6 495.4L426.4 477.9L427.4 477.8L427.5 437.8L427.6 425.6L436.4 425.6L473.2 425.9L479.6 425.6L479.5 409L464 409L464 391.7L472.2 391.7L545.6 391.5L545.7 391.4L551.5 391.4L621.6 391.3L621.7 478.1L621.7 478.3L618 478.2L617.9 530.2L617.9 547.6L516.9 547.6L435.6 547.6L435.5 524.9L435.5 524.6L435.4 511.6Z" data-county="torrance" data-name="Torrance" tabindex="0" role="button" aria-label="Torrance County"/>
+<path class="hp-county" d="M993.6 188.8L993.5 232.3L993.3 234.8L993.4 237L993.4 240.5L993.5 241.5L993.5 252L938.3 251.8L938.3 200.1L939.9 194.9L940 182.6L869 182.7L869 165.1L833.5 165L833.5 156.3L833.5 62.8L833.7 62.6L833.8 60.5L833.7 0.8L878.9 0.4L879.1 0.4L974.5 0L986.1 0L1000 0L1000 17.7L1000 18.1L1000 56.1L999.9 65L1000 76.5L1000 79.4L999.9 94.6L999.9 99.9L993.4 99.9L993.4 136.3L993.4 136.4L993.6 188.8Z" data-county="union" data-name="Union" tabindex="0" role="button" aria-label="Union County"/>
+<path class="hp-county" d="M435.8 421.2L436.4 425.6L427.6 425.6L427.5 437.8L427.4 477.8L426.4 477.9L426.6 495.4L435.3 495.3L435.4 511.6L428.9 512.2L420.9 508.2L377.3 493.4L376.5 493L358.4 483.7L341.3 483.5L305.2 483.9L305.4 408.1L327.9 408.3L334.9 425.6L385.2 425.7L390.9 418.5L432.9 419L434.2 419.3L435.2 421.2L435.8 421.2Z" data-county="valencia" data-name="Valencia" tabindex="0" role="button" aria-label="Valencia County"/>
+          </g>
+        </svg>
+        <a class="hp-openmap" href="map.html">Open the full Map Room →</a>
+        <div class="hp-pop" id="hpPop" role="dialog" aria-label="County quick links"></div>
+        <div class="hp-tip" id="hpTip" aria-hidden="true"></div>
+      </div>
+
+      <aside class="hp-ask hp-bubble">
+        <span class="tag2">SECRETARY MEOW · RECORDS KEEPER</span>
+        <p class="say">"Got a question about New Mexico? Ask — every answer points back to the official record."</p>
+        <form action="ask.html" method="get">
+          <input type="text" name="q" placeholder="Type your question…" aria-label="Ask a question">
+          <button type="submit">Ask</button>
+        </form>
+        <p class="hint2">Preview · the full conversation lives on the Ask page</p>
+      </aside>
+    </section>
+
+    <section class="hp-pulse" aria-label="Civic Pulse highlights">
+      <div class="hp-pulse-head">
+        <span class="lab"><i class="livedot" aria-hidden="true"></i> CIVIC PULSE · <b>LIVE</b></span>
+        <div class="hp-lane-wrap" aria-hidden="true"><div class="hp-lane">
+          <span>🪑 House Districts 37 &amp; 41 vacant · nmlegis capture</span>
+          <span>🗳️ General election Nov 3, 2026 · SOS calendar</span>
+          <span>📊 County registration series 2021→2026 live · SOS reports</span>
+          <span>☑️ Practice your ballot — private, on your device</span>
+          <span>✓ Not a party · not a campaign · not a .gov agency</span>
+          <span>🪑 House Districts 37 &amp; 41 vacant · nmlegis capture</span>
+          <span>🗳️ General election Nov 3, 2026 · SOS calendar</span>
+          <span>📊 County registration series 2021→2026 live · SOS reports</span>
+          <span>☑️ Practice your ballot — private, on your device</span>
+          <span>✓ Not a party · not a campaign · not a .gov agency</span>
+        </div></div>
+        <a class="all" href="pulse.html">View all updates →</a>
+      </div>
+      <div class="hp-pulse-cards">
+        <a class="hp-pc" href="elections.html" style="background-image:url('assets/img/cards/pulse-election.jpg')">
+          <span class="sr">General election, November 3, 2026 — priority. Key dates and what's on your ballot. Official source: NM Secretary of State.</span>
+        </a>
+        <a class="hp-pc" href="explore.html" style="background-image:url('assets/img/cards/pulse-registration.jpg')">
+          <span class="sr">County registration series, live — voter registration trends for all 33 counties, 2021 to 2026. Verified, SOS monthly reports, receipt on file.</span>
+        </a>
+        <a class="hp-pc" href="ballot.html" style="background-image:url('assets/img/cards/pulse-ballot.jpg')">
+          <span class="sr">Practice your ballot, private — see a sample ballot for your county; your choices never leave your device. Sources: New Mexico Secretary of State and NMVote.org.</span>
+        </a>
+      </div>
+    </section>
   </div>
 
-  <section class="platform-section wall wall--community">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-tag">Start Here</div>
-        <h2 class="sec-title">A Civic Platform, Not a Landing Page</h2>
-        <p class="sec-desc">Each area now has a job. The homepage is only the front door.</p>
-      </div>
-      <div class="platform-grid">
-        <a class="platform-card platform-card--feature" href="ask.html">
-          <span>Ask</span>
-          <h3>Ask PolitíCat</h3>
-          <p>Ask questions about voting, government, public records, and civic life. Don Gato answers in plain language and points to sources.</p>
-        </a>
-        <a class="platform-card" href="explore.html">
-          <span>Explore</span>
-          <h3>New Mexico Explorer</h3>
-          <p>Start with your county and move into local civic tools, officials, voter resources, and county-level data.</p>
-        </a>
-        <a class="platform-card" href="learn.html">
-          <span>Learn</span>
-          <h3>Civic Learning</h3>
-          <p>Popular questions and lessons become a library instead of another homepage section.</p>
-        </a>
-        <a class="platform-card" href="trail.html">
-          <span>Verify</span>
-          <h3>Show Me the Trail</h3>
-          <p>PolitíCat separates facts, trends, investigations, and accountability questions so uncertainty stays visible.</p>
-        </a>
-        <a class="platform-card" href="community.html">
-          <span>Community</span>
-          <h3>Curious Crowd</h3>
-          <p>Social channels and community entry points live together instead of crowding the product surface.</p>
-        </a>
-        <a class="platform-card" href="about.html">
-          <span>About</span>
-          <h3>Mission and Boundaries</h3>
-          <p>Brand, nonpartisan posture, Don Gato, and trust rules have their own home.</p>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="platform-band">
-    <div class="wrap platform-split">
-      <div>
-        <div class="sec-tag">Next Best Step</div>
-        <h2 class="sec-title">Start With Where You Live.</h2>
-        <p class="sec-desc">Most people do not begin with agencies and acronyms. They begin with their county, their ballot, their clerk, their public meeting, and their question.</p>
-      </div>
-      <div class="platform-actions">
-        <a class="explorer-btn" href="explore.html">Open the Explorer</a>
-        <a class="ask-link dark" href="trail.html">See the Evidence Model</a>
-      </div>
+  <section class="hp-start">
+    <span class="tag3">START HERE</span>
+    <h2>What do you need today?</h2>
+    <div class="hp-cards--art">
+      <a class="hp-card2" href="map.html" style="background-image:url('assets/img/cards/card-officials.jpg')">
+        <span class="sr">Find my officials — open your county: clerk, offices, and who holds what doorway.</span>
+      </a>
+      <a class="hp-card2" href="elections.html" style="background-image:url('assets/img/cards/card-vote.jpg')">
+        <span class="sr">Prepare to vote — register, check your status, get your ballot; every link official.</span>
+      </a>
+      <a class="hp-card2" href="ask.html" style="background-image:url('assets/img/cards/card-ask.jpg')">
+        <span class="sr">Ask a question — plain-language answers that point back to the source.</span>
+      </a>
+      <a class="hp-card2" href="whitepaper.html#roadmap" style="background-image:url('assets/img/cards/card-bill.jpg')">
+        <span class="sr">Track a bill — planned, in build. Follow a bill from introduced to signed, with every vote on the record.</span>
+      </a>
+      <a class="hp-card2" href="whitepaper.html#roadmap" style="background-image:url('assets/img/cards/card-meeting.jpg')">
+        <span class="sr">Attend a meeting — planned, in build. Hearings and public bodies, with agendas, before decisions happen.</span>
+      </a>
+      <a class="hp-card2" href="whitepaper.html#roadmap" style="background-image:url('assets/img/cards/card-home.jpg')">
+        <span class="sr">Set up my civic home — planned, in build. Your county, your issues, your watched bills — private, on your device.</span>
+      </a>
     </div>
   </section>
 </main>
@@ -141,23 +357,24 @@
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <img src="assets/img/brand/c-glyph-gold.png" alt="PolitíCat NM">
+        <img src="assets/img/brand/c-glyph-jewel-nav.png" alt="PolitíCat NM">
         <p>New Mexico's curious civic cat. Helping everyday New Mexicans understand government, elections, and public records one question at a time.</p>
       </div>
       <div class="foot-col">
         <h5>Site</h5>
         <a href="ask.html">Ask PolitíCat</a>
         <a href="explore.html">Explore NM</a>
+        <a href="map.html">Map</a>
         <a href="elections.html">Elections</a>
-        <a href="learn.html">Learn</a>
-        <a href="trail.html">The Trail</a>
-        <a href="whitepaper.html">White Paper</a>
-        <a href="about.html">About</a>
+        <a href="pulse.html">Pulse</a>
       </div>
       <div class="foot-col">
-        <h5>Connect</h5>
+        <h5>More</h5>
+        <a href="learn.html">Learn</a>
+        <a href="trail.html">The Trail</a>
         <a href="community.html">Community</a>
-        <a href="mailto:PolitiCatNM@proton.me">PolitiCatNM@proton.me</a>
+        <a href="about.html">About</a>
+        <a href="whitepaper.html">White Paper</a>
       </div>
     </div>
     <div class="foot-bottom">
@@ -171,6 +388,66 @@
   <span aria-hidden="true">.</span>
 </a>
 
-<script src="assets/js/app.js?v=20260821-cglyph1"></script>
+<script src="assets/js/app.js?v=20260826-perf1"></script>
+<script>
+(function(){
+  var wrap = document.getElementById('hpMapWrap');
+  var pop = document.getElementById('hpPop');
+  if(!wrap || !pop) return;
+  var sel = null;
+  wrap.addEventListener('click', function(e){
+    var c = e.target.closest('.hp-county');
+    if(!c){ pop.style.display='none'; if(sel){sel.classList.remove('sel');sel=null;} return; }
+    if(sel) sel.classList.remove('sel');
+    sel = c; c.classList.add('sel');
+    var slug = c.dataset.county, name = c.dataset.name;
+    pop.innerHTML = '<b>'+name+' County</b>'
+      + '<a href="county.html?c='+slug+'">👥 Officials &amp; county page</a>'
+      + '<a href="elections.html">🗳️ Elections</a>'
+      + '<a href="county.html?c='+slug+'#sources">🗓️ Public meetings <span style="font-size:.62rem;border:1px dashed #8a6430;border-radius:4px;padding:1px 5px;color:#8a6430;font-weight:900">PLANNED</span></a>';
+    var r = wrap.getBoundingClientRect();
+    var x = Math.min(Math.max(e.clientX - r.left, 10), r.width - 230);
+    var y = Math.min(e.clientY - r.top + 14, r.height - 150);
+    pop.style.left = x+'px'; pop.style.top = y+'px'; pop.style.display='block';
+    if(window.goatcounter&&goatcounter.count){goatcounter.count({path:'home-map-'+slug,title:'home map '+name,event:true});}
+  });
+  wrap.addEventListener('keydown', function(e){
+    if((e.key==='Enter'||e.key===' ') && e.target.classList.contains('hp-county')){ e.preventDefault(); e.target.click(); }
+  });
+  // hover: show the county NAME instantly — nobody should have to guess the shape
+  var tip = document.getElementById('hpTip');
+  wrap.addEventListener('mousemove', function(e){
+    var c = e.target.closest('.hp-county');
+    if(!c){ tip.style.display='none'; return; }
+    tip.innerHTML = c.dataset.name + ' County<small>click to open</small>';
+    var r = wrap.getBoundingClientRect();
+    var x = Math.min(Math.max(e.clientX - r.left + 16, 6), r.width - 190);
+    var y = Math.max(e.clientY - r.top - 38, 6);
+    tip.style.left = x+'px'; tip.style.top = y+'px'; tip.style.display='block';
+  });
+  wrap.addEventListener('mouseleave', function(){ tip.style.display='none'; });
+  document.addEventListener('click', function(e){ if(!wrap.contains(e.target)) pop.style.display='none'; });
+})();
+// dark / light theme toggle — preference saved in this browser only
+(function(){
+  var pill = document.getElementById('themePill');
+  if(!pill || !window.THEME_TOGGLE_ENABLED) return;
+  pill.classList.add('on-duty');
+  var d = document.getElementById('tpDark'), l = document.getElementById('tpLight');
+  function paint(){
+    var t = document.documentElement.dataset.theme || 'dark';
+    d.classList.toggle('on', t !== 'light');
+    l.classList.toggle('on', t === 'light');
+  }
+  pill.addEventListener('click', function(){
+    var next = (document.documentElement.dataset.theme === 'light') ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    try{ localStorage.setItem('pc-theme', next); }catch(e){}
+    paint();
+    if(window.goatcounter&&goatcounter.count){goatcounter.count({path:'theme-'+next,title:'theme '+next,event:true});}
+  });
+  paint();
+})();
+</script>
 </body>
 </html>

@@ -185,3 +185,159 @@ collection (everything event-driven is a diff between two captures).
 - [ ] Vocabulary: confirm register stands (no `CLAIMED` state; CONTESTED stays an overlay)
 - [ ] Serval character: name + role
 - [ ] Regenerated Zia-free badge + cap art (blocking brand install)
+
+---
+
+# Reconciliation of the Aug 24 master recap (register-keeper pass)
+
+Checked against the working tree and the Civic Substrate captures. The recap is accurate on
+brand direction, vocabulary, privacy boundaries, phasing, and the perf findings. Four corrections:
+
+## C-1. HB 9 "locked corrections" are not all in our custody — do not publish them as settled
+Searched `data/raw/nm_legislation/hb9_2026/nmlegis_hb9_2026_20260817T162816.html`:
+
+| Fact | In our capture? | State it must ship as |
+|---|---|---|
+| Signed, Chapter 5 (Feb 5, 2026) | YES | RECORD · VERIFIED |
+| House passed 40–29 | YES | RECORD · VERIFIED |
+| Senate passed 24–15 | YES | RECORD · VERIFIED |
+| Complaint filed May 8, 2026 | **NO** | RECORD · DEGRADED |
+| Case no. 1:26-cv-01471 | **NO** | RECORD · DEGRADED |
+| Effective May 20, 2026 | **NO** | RECORD · DEGRADED |
+| "Stipulated arrangement" May 13 | **NO** | stays deleted |
+
+Calling the bottom three "locked corrections" invites them onto the page as fact. They are
+reported, not captured. trail.html already labels them DEGRADED — keep it that way until the
+federal docket is captured with a receipt.
+
+## C-2. The 2028 DNC primary-calendar claim is UNKNOWN to us
+Nothing in custody supports "New Mexico placed fourth." The recap's framing (party action ≠ state
+law) is correct and worth teaching — but the underlying fact needs a capture before publication.
+Until then it is a candidate story, not a story.
+
+## C-3. RETRACTED — the recap was right, my test was wrong
+I measured `.page-banner` (the artwork banner) and reported it as the shared header. Re-checked:
+**every page carries the shared `<header class="nav">` — 14 of 14**, as the recap said. The uniform
+footer is also 14 of 14. Ten pages carry an artwork banner; About, Ballot and Civic Explorer have
+none *by design*, which is a separate question from header sharing. Correction withdrawn.
+
+## C-4. "No gold/orange piping" is a decision taken, not a change made
+The nav still carries its orange underline; no replacement was chosen. Recommendation: coral drawn
+from the logo's inlay (ties the chrome to the jewelry) with oxidized silver as the alternate.
+
+## Sequencing amendment — deploy before the banners, not after
+The recap puts "regenerate the four Zia banners" ahead of "deploy" in Phase 0. Flip it.
+**The live site today still carries the Zia in the logo on every page.** Shipping now strictly
+reduces Zia exposure (from the mark on 14 pages down to artwork on 4 inner pages) and replaces the
+version the operator calls embarrassing. Swap the banners the day the art lands.
+
+## Watch item — architecture sprawl
+NightSign enters as a fourth system while the first product (/bills) has not shipped, and its
+current home is `PROJECT_SPRAWL_QUARANTINE`. Keep the *concept* (publication receipts) named in the
+architecture; do not stand up a fourth codebase during Phases 0–1. Also note Coracle's role drifted
+between threads: change-detection engine (Aug 19) vs. relationships/patterns (Aug 24). Pick one.
+
+
+## C-1 addendum (operator correction, Aug 24)
+The CONTESTED overlay belongs to the **HB 9 story**, not to the case-number claim — and only after
+the lawsuit itself is verified from a captured record. An unverified challenge cannot justify an
+overlay. Table corrected above.
+
+## Deployment path — superseded by the operator's cleaner option
+Do not deploy four known Zia banners. Temporarily replace Learn, Explore, Trail and County's banners
+with plain black / C-glyph art, deploy at **zero known Zia**, and swap in the finished 2400×800
+artwork when it lands. Better than both earlier proposals.
+
+## Architecture division — LOCKED (operator, Aug 24)
+- **Civic Substrate** — collection, custody, normalization, change detection.
+- **Coracle** — relationships and pattern analysis.
+- **PolitíCat** — public explanations, directories, maps, alerts.
+- **NightSign** — later publication receipts; NOT an active codebase during this release.
+
+---
+
+# Reconciliation of the Aug 28 rundown (Phase 0, register-keeper pass)
+
+Checked against the working tree on branch `obey`. The rundown is sound on architecture,
+boundaries, vocabulary, and phasing. Corrections below.
+
+## The headline the rundown is missing
+**Phase 1 is largely already built — and entirely undeployed.** 42 files are uncommitted.
+Live is `d12e66d` (Aug 21). The rundown plans as unbuilt several things that exist locally:
+
+| Phase 1 item | Actual state |
+|---|---|
+| Homepage rebuilt, "What do you need today?" | BUILT (local) |
+| "A Civic Platform, Not a Landing Page" retired | BUILT |
+| Real 33-county geometry in the map preview | BUILT (42 county paths) |
+| Exactly 3 real CivicPulse items | BUILT |
+| Ask labeled preview | BUILT |
+| SOS/NMVote attribution, no BallotReady | BUILT |
+| Approved branding (C-glyph, 2.3 MB logo gone) | BUILT **and deployed** Aug 21 |
+| Uniform header + footer | BUILT (14/14 pages) |
+| **Receipt resolver + receipt drawer** | **NOT BUILT — real remaining work** |
+| **Pulse follow buttons wired** | **NOT BUILT — still styled-but-dead** |
+
+So Phase 1's genuine remainder is two items, not a phase.
+
+## §9 "current technical truth" — corrections
+- **Stale:** "existing documentation-only handoff commit 6c68d2c" — HEAD is now `d12e66d`
+  (Zia retired, C-glyph installed, shipped Aug 21).
+- **Stale:** "the existing 2.3 MB logo needed replacement" — done and live; deleted from the repo,
+  nav now loads a 32 KB jewel glyph, favicon 307 KB → 6 KB.
+- **Still true, confirmed:** no public HTTP data API; Ask is canned; Pulse follows are dead
+  controls; boundary layers, geocoding, spatial queries and recurring change detection are absent;
+  county snapshot delivery is partial.
+
+## New finding — the PLANNED states regressed into pixels
+The six pre-footer task cards now carry their titles *and* their `PLANNED · IN BUILD` chips
+**baked into the artwork**, because the cards were carved from a single composed mock. Only two
+live PLANNED labels remain in HTML (both in the hero). This violates the rundown's own asset rule
+("no words baked into production artwork; the code controls the text") and means the honesty state
+cannot be removed when /bills and /meetings ship without regenerating art. Fix is available now:
+the operator's Aug 22 batch contains individual transparent card illustrations
+(`card_*_cutout.png`) intended for exactly this.
+
+## Conflict needing an explicit decision (§11.3)
+The rundown asks to confirm **one site-wide theme toggle**. Standing recommendation from the
+implementation side is **dark-only for launch**: the light palette is complete on the homepage and
+nowhere else, so a visible toggle currently produces half-skinned pages on every other route.
+Keep the toggle code, hide the control until light is finished. Either answer is workable — but it
+must be chosen, not inherited.
+
+## Status of the §11 approval list
+- Route names `/bills` + `/meetings` — recommended and unopposed; awaiting the operator's word.
+- Canonical label register (§6) — matches the decision register exactly. No conflict.
+- Watch v1 delivery — Discord + opt-in email together (operator's Aug 24 preference) supersedes
+  the earlier Discord-first roadmap line; needs a one-line confirmation.
+- Serval name/role — still unnamed; blocks its use anywhere public.
+- Zia-free badge/cap art — still outstanding. Site itself is at **zero known Zia** via placeholders.
+- Explorer shell timing — recommend after /my-nm, bills and meetings, per §12.
+
+
+---
+
+# Decisions recorded 2026-08-28 (contract: POLITICAT_CURRENT_BUILD_RUNDOWN_2026-08-28.md)
+
+The rundown is the current build contract. Its repo-side status section matches the working tree.
+
+## Settled
+- **Theme: dark-only at launch.** APPLIED locally — `.theme-pill{display:none}`, the saved
+  `pc-theme` preference is ignored, and a `THEME_TOGGLE_ENABLED` flag in the head re-enables the
+  whole thing in one line once every page has a complete light skin. Light CSS and toggle JS are
+  untouched, exactly as decided.
+- **Routes:** `/bills` (tracker + Session Ledger) and `/meetings` — approved.
+- **Watch v1 delivery: Discord roles FIRST; opt-in email follows** once address-storage rules and
+  the delivery system exist. ⚠️ This supersedes the Aug 24 line ("Discord + email together") recorded
+  in §9 of this doc and still printed in the rundown §5; both should be corrected. The
+  whitepaper roadmap already reads "Discord roles first ... then opt-in email, then SMS" and
+  needs no change — verified 2026-08-28.
+- **Serval: postponed.** Does not block launch; stays unnamed and unused publicly.
+- **Zia-free badge/cap art: does not block deployment.** The site is already at zero known Zia via
+  black/C-glyph placeholders; the remaining Zia lives only in uninstalled masters.
+- **Order:** receipts → Pulse follows → /my-nm → card-asset separation → bills → meetings → Watch
+  → Session Ledger. Explorer shell comes after, not before.
+
+## Still open
+- Explicit deployment instruction for the 42-file front-door checkpoint. Nothing has been
+  committed or pushed; HEAD remains `d12e66d`.

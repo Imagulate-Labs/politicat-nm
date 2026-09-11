@@ -18,11 +18,12 @@
 <meta name="twitter:title" content="The Map — PolitíCat NM">
 <meta name="twitter:description" content="The Land of Enchantment map: every county clickable, with voter snapshots and change since 2021.">
 <meta name="twitter:image" content="https://politicatnm.org/assets/img/brand/og-card.png">
-<link rel="icon" type="image/png" href="assets/img/brand/favicon-512.png"><link rel="apple-touch-icon" href="assets/img/brand/apple-touch-180.png">
+<link rel="icon" type="image/png" href="assets/img/brand/favicon-64.png"><link rel="apple-touch-icon" href="assets/img/brand/apple-touch-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=20260821-cglyph1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap"></noscript>
+<link rel="stylesheet" href="assets/css/styles.css?v=20260826-perf1">
 <script data-goatcounter="https://metalex.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
 /* map room (mr-*) */
@@ -100,7 +101,7 @@
 <body>
 <header class="nav">
   <div class="wrap nav-inner">
-    <a href="index.html" class="brand"><img src="assets/img/brand/c-glyph-gold.png" alt="PolitíCat NM logo"><span class="brand-name">PolitíCat<span class="nm">NM</span></span></a>
+    <a href="index.html" class="brand"><img src="assets/img/brand/c-glyph-jewel-nav.png" alt="PolitíCat NM logo"><span class="brand-name">PolitíCat<span class="nm">NM</span></span></a>
     <button class="burger" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
     <nav class="nav-links" id="navlinks">
       <a href="explore.html">Explore NM</a><a href="map.html">Map</a><a href="elections.html">Elections</a><a href="pulse.html">Pulse</a><a href="learn.html">Learn</a><a href="trail.html">The Trail</a><a href="community.html">Community</a><a href="about.html">About</a>
@@ -110,57 +111,16 @@
 </header>
 
 <main>
-  <div class="mr-hero">
-    <div class="mr-hero-copy">
-      <span class="eyebrow"><span class="dot"></span>Explore NM · The Map Room</span>
-      <h1>The Land of Enchantment, Mapped.</h1>
-      <p>Every county is a doorway: tap one for its snapshot, then step through to its full county page. Zoom, pan, drop pins — or jump back to the <a href="explore.html">county strips</a>.</p>
-    </div>
-    <span class="mr-shield" aria-hidden="true">THE<br>MAP<br>ROOM</span>
+  <header class="page-banner" style="--pb-ratio:2172/724">
+  <div class="pb-art" style="background-image:url('assets/img/map-header.jpg')" role="img" aria-label="The Sandia tram rising over Albuquerque at sunset, balloons in the sky, chile ristras framing the view"></div>
+  <div class="pb-copy">
+    <span class="pb-eyebrow">Explore NM · The Map Room</span>
+    <h1>The Land of Enchantment, Mapped.</h1>
+    <p>Every county is a doorway: tap one for its snapshot, then step through to its full county page.</p>
+    <div class="pb-facts"><span>🗺️ 33 counties, all clickable</span><a href="explore.html">☰ County strips →</a></div>
   </div>
-
-  <div class="mr-layers" role="group" aria-label="County picker and map layers">
-    <label class="county-picker mr-pick" for="countySelect">
-      <span>Your county</span>
-      <small>We use county, not your home address.</small>
-      <select id="countySelect">
-            <option value="">Select your New Mexico county...</option>
-            <option>Bernalillo</option><option>Catron</option><option>Chaves</option><option>Cibola</option><option>Colfax</option><option>Curry</option><option>De Baca</option><option>Doña Ana</option><option>Eddy</option><option>Grant</option><option>Guadalupe</option><option>Harding</option><option>Hidalgo</option><option>Lea</option><option>Lincoln</option><option>Los Alamos</option><option>Luna</option><option>McKinley</option><option>Mora</option><option>Otero</option><option>Quay</option><option>Rio Arriba</option><option>Roosevelt</option><option>Sandoval</option><option>San Juan</option><option>San Miguel</option><option>Santa Fe</option><option>Sierra</option><option>Socorro</option><option>Taos</option><option>Torrance</option><option>Union</option><option>Valencia</option>
-      </select>
-    </label>
-    <span class="mr-lab">🗺️ LAYERS</span>
-    <button class="mr-layer on" type="button">🏛️ Counties <i>LIVE</i></button>
-    <button class="mr-layer" type="button" disabled title="Planned layer — follows the record">💧 Water <i>PLANNED</i></button>
-    <button class="mr-layer" type="button" disabled title="Planned layer — follows the record">🖥️ Data centers <i>PLANNED</i></button>
-    <button class="mr-layer" type="button" disabled title="Planned layer — follows the record">📷 Public cameras <i>PLANNED</i></button>
-    <button class="mr-layer" type="button" disabled title="Planned layer — follows the record">🛣️ Roads &amp; traffic <i>PLANNED</i></button>
-    <button class="mr-layer" type="button" disabled title="Planned layer — follows the record">🏨 Lodging &amp; tourism <i>PLANNED</i></button>
-    <span class="mr-note">The layer system is in build — counties are live today; each new layer arrives with its records.</span>
-  </div>
-
-  <div class="mr-room">
-    <div class="county-explorer mr-explorer" aria-label="New Mexico county map">
-      <div class="county-map-card mr-map">
-            <div class="county-map-head">
-              <div><span class="map-kicker">County Navigation</span><h3>New Mexico as the Front Door</h3></div>
-              <span class="map-date" id="mapSourceDate">Loading data...</span>
-            </div>
-
-            <aside class="mr-key">
-              <h4>🧭 Map Key</h4>
-              <div class="k"><i>🏛️</i>Every county is a button — tap one to open its dashboard</div>
-              <div class="k"><i>🎨</i>The patchwork colors are neighbors, not parties — no county wears a party color, ever</div>
-              <div class="k"><i>⛰️</i>Hand-drawn ranges: Sangre de Cristos, Sandias, the Gila</div>
-              <div class="k"><i>〰️</i>Rivers: Rio Grande, Pecos, San Juan, Canadian, Gila</div>
-              <div class="k"><i>🛣️</i>The dashed red line is Route 66 — the Mother Road</div>
-              <div class="k"><i>🪶</i>Tribal Nations are named on their lands</div>
-              <div class="k"><i>📍</i>Pin mode drops markers saved only in your browser — nothing uploads</div>
-              <div class="k"><i>➕</i>Zoom and drag to travel; ⌂ brings you home</div>
-              <div class="mr-key-cta"><a href="civic-explorer.html">🪙 New: follow one NM dollar in the Civic Explorer →</a></div>
-              <div>
-                <h4>⚡ Quick Jump — All 33</h4>
-                <div class="qj" id="mrQuickJump"></div>
-              </div>
+  <span class="mr-shield" aria-hidden="true">THE<br>MAP<br>ROOM</span>
+</header>
               <div class="mr-coming">
                 <h4>🔭 Coming to This Map</h4>
                 <div class="c"><span>💧</span><span><b>Water</b> — basins, rights, and the filings that move them</span></div>
@@ -473,22 +433,24 @@
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <img src="assets/img/brand/c-glyph-gold.png" alt="PolitíCat NM">
+        <img src="assets/img/brand/c-glyph-jewel-nav.png" alt="PolitíCat NM">
         <p>New Mexico's curious civic cat. Helping everyday New Mexicans understand government, elections, and public records one question at a time.</p>
       </div>
       <div class="foot-col">
         <h5>Site</h5>
         <a href="ask.html">Ask PolitíCat</a>
         <a href="explore.html">Explore NM</a>
-        <a href="learn.html">Learn</a>
-        <a href="trail.html">The Trail</a>
-        <a href="whitepaper.html">White Paper</a>
-        <a href="about.html">About</a>
+        <a href="map.html">Map</a>
+        <a href="elections.html">Elections</a>
+        <a href="pulse.html">Pulse</a>
       </div>
       <div class="foot-col">
-        <h5>Connect</h5>
+        <h5>More</h5>
+        <a href="learn.html">Learn</a>
+        <a href="trail.html">The Trail</a>
         <a href="community.html">Community</a>
-        <a href="mailto:PolitiCatNM@proton.me">PolitiCatNM@proton.me</a>
+        <a href="about.html">About</a>
+        <a href="whitepaper.html">White Paper</a>
       </div>
     </div>
     <div class="foot-bottom">
@@ -498,7 +460,7 @@
   </div>
 </footer>
 
-<script src="assets/js/app.js?v=20260821-cglyph1"></script>
+<script src="assets/js/app.js?v=20260826-perf1"></script>
 <script>
 (function(){
   var box = document.getElementById('mrQuickJump');
