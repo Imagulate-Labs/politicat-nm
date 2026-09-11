@@ -84,6 +84,8 @@
 .pt-follow{display:flex;flex-wrap:wrap;gap:6px}
 .pt-follow button{border:1px solid rgba(20,89,90,.3);background:#fff;border-radius:999px;padding:6px 12px;font-size:.74rem;font-weight:800;color:var(--teal);cursor:pointer}
 .pt-follow button.on{background:var(--orange);border-color:var(--orange-deep);color:#fff}
+.pt-follow button:focus-visible{outline:2px solid var(--teal-bright);outline-offset:1px}
+.pt-add-select{border:1px solid rgba(20,89,90,.4);background:#fff;border-radius:999px;padding:5px 10px;font-size:.74rem;font-weight:800;color:var(--teal);cursor:pointer;font-family:inherit}
 .pt-note{font-size:.72rem;color:#4a5a55;line-height:1.6}
 @media(max-width:1150px){.pt-shell{grid-template-columns:1fr}.pt-counties{max-height:none;flex-direction:row;flex-wrap:wrap}.pt-county{flex:1 1 180px}.pt-right{position:static}}
 </style>
@@ -247,6 +249,9 @@
   </div>
 </footer>
 
+<!-- app.js was missing from this page, which is why the follow buttons
+     were inert markup. It must load before the inline block below. -->
+<script src="assets/js/app.js?v=20260826-perf1"></script>
 <script>
 const C = [["Bernalillo",447967],["Catron",3313],["Chaves",37547],["Cibola",16623],["Colfax",8539],
 ["Curry",26456],["De Baca",1318],["Doña Ana",146761],["Eddy",37625],["Grant",21652],["Guadalupe",3051],

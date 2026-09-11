@@ -1075,3 +1075,110 @@ function initMirador() {
   });
 }
 initMirador();
+
+/* ============================================================
+   PULSE — follow buttons
+   ------------------------------------------------------------
+   The page promises: "Saved only in this browser — no account,
+   no tracking." So this is localStorage and nothing else. No
+   identifier is generated, nothing is sent anywhere, and every
+   storage call is wrapped because localStorage throws outright
+   in private modes and when site data is blocked.
+   ============================================================ */
+const PULSE_FOLLOW_KEY = 'pc-follows-v1';
+
+function readFollows() {
+  try {
+    const raw = localStorage.getItem(PULSE_FOLLOW_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) { return []; }          // blocked or corrupt — behave as "none"
+}
+
+function writeFollows(list) {
+  try { localStorage.setItem(PULSE_FOLLOW_KEY, JSON.stringify(list)); }
+  catch (e) { /* nothing to do; the UI still works for this session */ }
+}
+
+function initPulseFollow() {
+  const groups = document.querySelectorAll('.pt-follow');
+  if (!groups.length) return;
+
+  let follows = readFollows();
+  const isNew = !follows.length && !localStorageHas(PULSE_FOLLOW_KEY);
+
+  function labelOf(btn) { return (btn.textContent || '').trim(); }
+
+  function paint() {
+    groups.forEach(g => g.querySelectorAll('button').forEach(btn => {
+      const label = labelOf(btn);
+      if (label === '+ county') return;
+      const on = follows.indexOf(label) !== -1;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', String(on));
+    }));
+  }
+
+  /* First visit: adopt whatever the markup shipped as "on" so the page
+     doesn't visibly reset itself before the user has chosen anything. */
+  if (isNew) {
+    groups.forEach(g => g.querySelectorAll('button.on').forEach(btn => {
+      const label = labelOf(btn);
+      if (label !== '+ county' && follows.indexOf(label) === -1) follows.push(label);
+    }));
+    writeFollows(follows);
+  }
+
+  groups.forEach(group => {
+    group.addEventListener('click', ev => {
+      const btn = ev.target.closest('button');
+      if (!btn || !group.contains(btn)) return;
+      const label = labelOf(btn);
+
+      if (label === '+ county') { openCountyAdder(group, btn); return; }
+
+      const i = follows.indexOf(label);
+      if (i === -1) follows.push(label); else follows.splice(i, 1);
+      writeFollows(follows);
+      paint();
+      trackEvent('pulse_follow_toggle', { item: label, following: i === -1 });
+    });
+  });
+
+  function openCountyAdder(group, addBtn) {
+    if (group.querySelector('.pt-add-select')) return;
+    const shown = Array.from(group.querySelectorAll('button'))
+      .map(labelOf).filter(l => l !== '+ county');
+    const available = NM_COUNTIES.slice().sort().filter(c => shown.indexOf(c) === -1);
+    if (!available.length) return;
+
+    const sel = document.createElement('select');
+    sel.className = 'pt-add-select';
+    sel.setAttribute('aria-label', 'Add a county to follow');
+    sel.innerHTML = '<option value="">Add a county…</option>' +
+      available.map(c => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>').join('');
+    sel.addEventListener('change', () => {
+      const county = sel.value;
+      sel.remove();
+      if (!county) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = county;
+      group.insertBefore(btn, addBtn);
+      if (follows.indexOf(county) === -1) follows.push(county);
+      writeFollows(follows);
+      paint();
+      trackEvent('pulse_follow_add_county', { item: county });
+    });
+    group.insertBefore(sel, addBtn);
+    sel.focus();
+  }
+
+  paint();
+}
+
+function localStorageHas(key) {
+  try { return localStorage.getItem(key) !== null; } catch (e) { return false; }
+}
+
+initPulseFollow();
